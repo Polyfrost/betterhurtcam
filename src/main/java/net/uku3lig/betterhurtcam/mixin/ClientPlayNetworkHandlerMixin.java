@@ -19,7 +19,10 @@ public abstract class ClientPlayNetworkHandlerMixin {
 			return;
 		}
 		LocalClientPlayerEntity player = Minecraft.getInstance().player;
-		if (player == null || packet.getId() != player.getNetworkId() || player.damagedTimer < 9) {
+		if (player == null || packet.getId() != player.getNetworkId() || player.damagedTimer == 0) {
+			return;
+		}
+		if (player.damagedSwingDir != 0.0F) {
 			return;
 		}
 
