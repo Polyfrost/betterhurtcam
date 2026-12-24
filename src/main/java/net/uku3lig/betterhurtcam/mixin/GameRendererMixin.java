@@ -24,11 +24,9 @@ public abstract class GameRendererMixin {
 		target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V"
 	))
 	private void betterhurtcam$modifyHurtCam(float angle, float x, float y, float z) {
-		if (y == 0.0F) {
-			angle *= BetterHurtCam.getMultiplier();
-		} else if (BetterHurtCam.getType() == HurtCamType.OLD) {
+		if (y != 0.0F && BetterHurtCam.getType() == HurtCamType.OLD) {
 			angle = 0.0F;
 		}
-		GlStateManager.rotatef(angle, x, y, z);
+		GlStateManager.rotatef((float)(angle * BetterHurtCam.getMultiplier()), x, y, z);
 	}
 }
