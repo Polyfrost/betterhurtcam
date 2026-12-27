@@ -1,0 +1,11 @@
+{
+  "betterhurtcam.config.enabled": "被ダメージカメラを有効化",
+  "betterhurtcam.config.multiplier": "被ダメージカメラの倍率",
+  "betterhurtcam.config.multiplier.description": "ダメージ時のカメラ回転に掛ける倍率です。0にすると無効になります。",
+  "betterhurtcam.config.heartBlink": "体力バーの点滅",
+  "betterhurtcam.config.heartBlink.description": "OverflowAnimationsの「ハートの点滅」が1.7の間はそちらが優先され、効果がありません。",
+  "betterhurtcam.config.type": "被ダメージカメラのタイプ",
+  "betterhurtcam.config.type.description": "OLDでは、ダメージ方向への水平回転がなくなります。",
+  "betterhurtcam.config.oldTypeIn18": "OLDタイプを使う",
+  "betterhurtcam.config.oldTypeIn18.description": "上のタイプ設定にかかわらず、1.8ではOLDタイプを強制します。1.8にのみ存在します。"
+}

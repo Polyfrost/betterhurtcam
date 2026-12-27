@@ -1,0 +1,11 @@
+{
+  "betterhurtcam.config.enabled": "Enable HurtCam",
+  "betterhurtcam.config.multiplier": "HurtCam multiplier",
+  "betterhurtcam.config.multiplier.description": "Multiplies the damage camera rotation. Set to 0 to remove it.",
+  "betterhurtcam.config.heartBlink": "Health bar blinking",
+  "betterhurtcam.config.heartBlink.description": "Has no effect while OverflowAnimations' Heart Flashing is set to 1.7, as that option takes over.",
+  "betterhurtcam.config.type": "HurtCam type",
+  "betterhurtcam.config.type.description": "OLD removes horizontal damage-direction rotation.",
+  "betterhurtcam.config.oldTypeIn18": "Use OLD HurtCam type",
+  "betterhurtcam.config.oldTypeIn18.description": "Forces the OLD type on 1.8 regardless of the HurtCam type above. Only exists on 1.8."
+}
