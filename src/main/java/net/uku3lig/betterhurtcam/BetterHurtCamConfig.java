@@ -18,12 +18,12 @@ import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 public final class BetterHurtCamConfig extends Config {
 	public static final BetterHurtCamConfig INSTANCE = new BetterHurtCamConfig();
 
-	@Switch(title = "Enable HurtCam", category = "BetterHurtCam")
+	@Switch(title = "betterhurtcam.config.enabled", category = "BetterHurtCam")
 	public boolean enabled = true;
 
 	@Number(
-		title = "HurtCam multiplier",
-		description = "Multiplies the damage camera rotation. Set to 0 to remove it.",
+		title = "betterhurtcam.config.multiplier",
+		description = "betterhurtcam.config.multiplier.description",
 		category = "BetterHurtCam",
 		min = -3.4028235E38f,
 		max = 3.4028235E38f
@@ -31,23 +31,23 @@ public final class BetterHurtCamConfig extends Config {
 	public double multiplier = 1.0D;
 
 	@Switch(
-		title = "Health bar blinking",
-		description = "Has no effect while OverflowAnimations' Heart Flashing is set to 1.7, as that option takes over.",
+		title = "betterhurtcam.config.heartBlink",
+		description = "betterhurtcam.config.heartBlink.description",
 		category = "BetterHurtCam"
 	)
 	public boolean heartBlink = true;
 
 	@Dropdown(
-		title = "HurtCam type",
-		description = "OLD removes horizontal damage-direction rotation.",
+		title = "betterhurtcam.config.type",
+		description = "betterhurtcam.config.type.description",
 		category = "BetterHurtCam",
 		options = {"OLD", "YAW_BASED"}
 	)
 	public String type = "YAW_BASED";
 
 	@Switch(
-		title = "Use OLD HurtCam type",
-		description = "Forces the OLD type on 1.8 regardless of the HurtCam type above. Only exists on 1.8.",
+		title = "betterhurtcam.config.oldTypeIn18",
+		description = "betterhurtcam.config.oldTypeIn18.description",
 		category = "BetterHurtCam"
 	)
 	public boolean oldTypeIn18 = true;
