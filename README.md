@@ -2,7 +2,7 @@
 
 Native fabric (ornithe) backport of [BetterHurtCam](https://modrinth.com/mod/betterhurtcam), based on upstream 1.14.0.
 
-BetterHurtCam can disable the damage camera effect or adjust its multiplier. It retains the upstream toggle, increase, and decrease keybindings and health-bar blinking control. Settings are presented through the native fabric (ornithe) 1.8.9 OneConfig port and remain stored in BetterHurtCam's upstream-compatible TOML file.
+BetterHurtCam can disable the damage camera effect or adjust its multiplier. It retains the upstream toggle, increase, and decrease keybindings, unbound by default, and health-bar blinking control. Settings are presented through the native fabric (ornithe) 1.8.9 OneConfig port and remain stored in BetterHurtCam's upstream-compatible TOML file.
 
 ## Requirements
 

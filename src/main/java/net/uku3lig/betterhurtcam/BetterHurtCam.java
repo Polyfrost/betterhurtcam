@@ -13,11 +13,11 @@ public final class BetterHurtCam implements ClientModInitializer {
 	public static final String MOD_ID = "betterhurtcam";
 	private static final BetterHurtCamConfig CONFIG = BetterHurtCamConfig.INSTANCE;
 	private static final KeyBinding TOGGLE = new KeyBinding(
-		"key.betterhurtcam.toggle", Keyboard.KEY_F8, "category.betterhurtcam");
+		"key.betterhurtcam.toggle", Keyboard.KEY_NONE, "category.betterhurtcam");
 	private static final KeyBinding INCREASE = new KeyBinding(
-		"key.betterhurtcam.plus", Keyboard.KEY_F7, "category.betterhurtcam");
+		"key.betterhurtcam.plus", Keyboard.KEY_NONE, "category.betterhurtcam");
 	private static final KeyBinding DECREASE = new KeyBinding(
-		"key.betterhurtcam.minus", Keyboard.KEY_F6, "category.betterhurtcam");
+		"key.betterhurtcam.minus", Keyboard.KEY_NONE, "category.betterhurtcam");
 
 	@Override
 	public void initClient() {
