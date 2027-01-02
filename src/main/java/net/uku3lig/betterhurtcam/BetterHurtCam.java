@@ -31,7 +31,7 @@ public final class BetterHurtCam implements ClientModInitializer {
 			KeybindRegistry.register(DECREASE);
 		});
 		MinecraftClientEvents.TICK_END.register(BetterHurtCam::handleKeybinds);
-		MinecraftClientEvents.TICK_END.register(minecraft -> CONFIG.refreshHeartBlinkOverride());
+		MinecraftClientEvents.TICK_END.register(minecraft -> CONFIG.refreshOverflowAnimationsOverrides());
 	}
 
 	private static void handleKeybinds(Minecraft minecraft) {

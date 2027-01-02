@@ -60,6 +60,7 @@ public final class BetterHurtCamConfig extends Config {
 
 	private static final boolean OVERFLOW_ANIMATIONS = FabricLoader.getInstance().isModLoaded("overflowanimations");
 	private boolean heartBlinkOverridden;
+	private boolean hurtCameraOverridden;
 
 	private BetterHurtCamConfig() {
 		super("betterhurtcam.toml", "assets/betterhurtcam/icon.png", "BetterHurtCam", Category.VISUALS);
@@ -68,6 +69,10 @@ public final class BetterHurtCamConfig extends Config {
 		addDependency("type", "Use OLD HurtCam type being off",
 			() -> oldTypeIn18 ? Property.Display.DISABLED : Property.Display.SHOWN);
 		addDependency("oldTypeIn18", "enabled");
+		for (String option : new String[] {"type", "oldTypeIn18"}) {
+			addDependency(option, "OverflowAnimations' Disable Hurt Camera Shake being off",
+				() -> hurtCameraOverridden ? Property.Display.DISABLED : Property.Display.SHOWN);
+		}
 		addDependency("heartBlink", "OverflowAnimations' Heart Flashing being 1.8+",
 			() -> heartBlinkOverridden ? Property.Display.DISABLED : Property.Display.SHOWN);
 	}
@@ -89,11 +94,18 @@ public final class BetterHurtCamConfig extends Config {
 		}
 	}
 
-	void refreshHeartBlinkOverride() {
-		boolean overridden = OVERFLOW_ANIMATIONS && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.healthBarFlashing.isOld();
-		if (overridden != heartBlinkOverridden) {
-			heartBlinkOverridden = overridden;
+	void refreshOverflowAnimationsOverrides() {
+		boolean active = OVERFLOW_ANIMATIONS && OverflowAnimations.isEnabled();
+		boolean heartBlink = active && OverflowAnimationsConfig.instance().screen.healthBarFlashing.isOld();
+		if (heartBlink != heartBlinkOverridden) {
+			heartBlinkOverridden = heartBlink;
 			getProperty("heartBlink").revaluateDisplay();
+		}
+		boolean hurtCamera = active && OverflowAnimationsConfig.instance().movement.disableHurtCamera;
+		if (hurtCamera != hurtCameraOverridden) {
+			hurtCameraOverridden = hurtCamera;
+			getProperty("type").revaluateDisplay();
+			getProperty("oldTypeIn18").revaluateDisplay();
 		}
 	}
 
