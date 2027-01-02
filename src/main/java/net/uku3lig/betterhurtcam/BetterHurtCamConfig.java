@@ -82,6 +82,9 @@ public final class BetterHurtCamConfig extends Config {
 			oldTypeIn18 = true;
 			configVersion = CONFIG_VERSION;
 			save();
+			for (String option : new String[] {"multiplier", "type", "oldTypeIn18"}) {
+				getProperty(option).revaluateDisplay();
+			}
 		}
 	}
 
@@ -103,7 +106,7 @@ public final class BetterHurtCamConfig extends Config {
 	}
 
 	public void setEnabled(boolean enabled) {
-		this.enabled = enabled;
+		getProperty("enabled").setAs(enabled);
 		save();
 	}
 
