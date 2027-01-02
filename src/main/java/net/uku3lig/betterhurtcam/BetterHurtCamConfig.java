@@ -7,6 +7,7 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Include;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Number;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
+import org.polyfrost.overflowanimations.OverflowAnimations;
 import org.polyfrost.overflowanimations.config.OverflowAnimationsConfig;
 
 /**
@@ -89,7 +90,7 @@ public final class BetterHurtCamConfig extends Config {
 	}
 
 	void refreshHeartBlinkOverride() {
-		boolean overridden = OVERFLOW_ANIMATIONS && OverflowAnimationsConfig.instance().screen.healthBarFlashing.isOld();
+		boolean overridden = OVERFLOW_ANIMATIONS && OverflowAnimations.isEnabled() && OverflowAnimationsConfig.instance().screen.healthBarFlashing.isOld();
 		if (overridden != heartBlinkOverridden) {
 			heartBlinkOverridden = overridden;
 			getProperty("heartBlink").revaluateDisplay();
