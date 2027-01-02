@@ -64,10 +64,6 @@ public final class BetterHurtCamConfig extends Config {
 
 	private BetterHurtCamConfig() {
 		super("betterhurtcam.toml", "assets/betterhurtcam/icon.png", "BetterHurtCam", Category.VISUALS);
-	}
-
-	// Each profile switch builds a new tree, so the rules are added again after every initialize.
-	private void addDependencies() {
 		addDependency("multiplier", "enabled");
 		addDependency("type", "enabled");
 		addDependency("type", "Use OLD HurtCam type being off",
@@ -85,7 +81,6 @@ public final class BetterHurtCamConfig extends Config {
 
 	@Override
 	protected void initialize(boolean byConfigManager) {
-		boolean newTree = getTree() == null;
 		super.initialize(byConfigManager);
 		if (configVersion < CONFIG_VERSION) {
 			enabled = true;
@@ -95,8 +90,10 @@ public final class BetterHurtCamConfig extends Config {
 			oldTypeIn18 = true;
 			configVersion = CONFIG_VERSION;
 			save();
+			for (String option : new String[] {"multiplier", "type", "oldTypeIn18"}) {
+				getProperty(option).revaluateDisplay();
+			}
 		}
-		if (newTree) addDependencies();
 	}
 
 	void refreshOverflowAnimationsOverrides() {
