@@ -62,6 +62,11 @@ public final class BetterHurtCamConfig extends Config {
 
 	private BetterHurtCamConfig() {
 		super("betterhurtcam.toml", "assets/betterhurtcam/icon.png", "BetterHurtCam", Category.VISUALS);
+		addDependency("multiplier", "enabled");
+		addDependency("type", "enabled");
+		addDependency("type", "Use OLD HurtCam type being off",
+			() -> oldTypeIn18 ? Property.Display.DISABLED : Property.Display.SHOWN);
+		addDependency("oldTypeIn18", "enabled");
 		addDependency("heartBlink", "OverflowAnimations' Heart Flashing being 1.8+",
 			() -> heartBlinkOverridden ? Property.Display.DISABLED : Property.Display.SHOWN);
 	}
