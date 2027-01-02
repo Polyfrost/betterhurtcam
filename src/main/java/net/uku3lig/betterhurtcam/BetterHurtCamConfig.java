@@ -72,6 +72,8 @@ public final class BetterHurtCamConfig extends Config {
 		for (String option : new String[] {"type", "oldTypeIn18"}) {
 			addDependency(option, "OverflowAnimations' Disable Hurt Camera Shake being off",
 				() -> hurtCameraOverridden ? Property.Display.DISABLED : Property.Display.SHOWN);
+			addDependency(option, "HurtCam multiplier not being 0",
+				() -> multiplier == 0 ? Property.Display.DISABLED : Property.Display.SHOWN);
 		}
 		addDependency("heartBlink", "OverflowAnimations' Heart Flashing being 1.8+",
 			() -> heartBlinkOverridden ? Property.Display.DISABLED : Property.Display.SHOWN);
@@ -125,7 +127,7 @@ public final class BetterHurtCamConfig extends Config {
 
 	public void setMultiplier(double multiplier) {
 		if (Double.isFinite(multiplier)) {
-			this.multiplier = multiplier;
+			getProperty("multiplier").setAs(multiplier);
 			save();
 		}
 	}
